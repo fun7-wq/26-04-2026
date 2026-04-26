@@ -11,6 +11,7 @@
             font-family: 'Roboto', sans-serif;
             background-color: #0f172a;
             color: #f1f5f9;
+            scroll-behavior: smooth; /* Плавная прокрутка для якорных ссылок */
         }
         h1, h2, h3, .magazine-title {
             font-family: 'Playfair Display', serif;
@@ -31,12 +32,11 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-
-        /* Улучшаем отображение фото на ПК (чтобы они не казались обрезанными) */
+        /* Улучшаем отображение фото на ПК */
         @media (min-width: 768px) {
             .article-card img {
                 height: 500px !important;
-                object-position: center 20% !important; /* Фокус чуть выше центра, где обычно лица */
+                object-position: center 20% !important;
             }
         }
     </style>
@@ -57,8 +57,63 @@
 
     <main class="max-w-3xl mx-auto px-4 py-12 space-y-16">
 
+        <!-- Оглавление -->
+        <section class="article-card p-6 md:p-8 rounded-3xl border-t-4 border-pink-500 mb-12">
+            <h2 class="text-3xl font-bold mb-6 text-glow font-playfair text-center">В НОМЕРЕ:</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <a href="#murrkovka" class="block p-3 bg-slate-800/50 hover:bg-slate-700/50 rounded-lg transition border border-slate-700 hover:border-pink-500/50">
+                    <span class="text-pink-400 font-bold mr-2">1.</span> murrkovka (Маркофка)
+                </a>
+                <a href="#burntsuga" class="block p-3 bg-slate-800/50 hover:bg-slate-700/50 rounded-lg transition border border-slate-700 hover:border-purple-500/50">
+                    <span class="text-purple-400 font-bold mr-2">2.</span> BurntSugar (Наташа)
+                </a>
+                <a href="#anya" class="block p-3 bg-slate-800/50 hover:bg-slate-700/50 rounded-lg transition border border-slate-700 hover:border-blue-500/50">
+                    <span class="text-blue-400 font-bold mr-2">3.</span> Аня
+                </a>
+                <a href="#medusai" class="block p-3 bg-slate-800/50 hover:bg-slate-700/50 rounded-lg transition border border-slate-700 hover:border-green-500/50">
+                    <span class="text-green-400 font-bold mr-2">4.</span> medusai (Илюха)
+                </a>
+                <a href="#pablo" class="block p-3 bg-slate-800/50 hover:bg-slate-700/50 rounded-lg transition border border-slate-700 hover:border-yellow-500/50">
+                    <span class="text-yellow-400 font-bold mr-2">5.</span> Pablo Escobar
+                </a>
+                <a href="#masha" class="block p-3 bg-slate-800/50 hover:bg-slate-700/50 rounded-lg transition border border-slate-700 hover:border-orange-500/50">
+                    <span class="text-orange-400 font-bold mr-2">6.</span> Little_demon03 (Маша)
+                </a>
+                <a href="#abgott" class="block p-3 bg-slate-800/50 hover:bg-slate-700/50 rounded-lg transition border border-slate-700 hover:border-red-500/50">
+                    <span class="text-red-400 font-bold mr-2">7.</span> Abgott (Антоха)
+                </a>
+                <a href="#galochka" class="block p-3 bg-slate-800/50 hover:bg-slate-700/50 rounded-lg transition border border-slate-700 hover:border-teal-500/50">
+                    <span class="text-teal-400 font-bold mr-2">8.</span> Галочка
+                </a>
+                <a href="#plushik" class="block p-3 bg-slate-800/50 hover:bg-slate-700/50 rounded-lg transition border border-slate-700 hover:border-indigo-500/50">
+                    <span class="text-indigo-400 font-bold mr-2">9.</span> Плюшик
+                </a>
+                <a href="#master" class="block p-3 bg-slate-800/50 hover:bg-slate-700/50 rounded-lg transition border border-slate-700 hover:border-cyan-500/50">
+                    <span class="text-cyan-400 font-bold mr-2">10.</span> m.a.s.t.e.r. (Миша)
+                </a>
+                <a href="#viktoria" class="block p-3 bg-slate-800/50 hover:bg-slate-700/50 rounded-lg transition border border-slate-700 hover:border-rose-500/50">
+                    <span class="text-rose-400 font-bold mr-2">11.</span> Viktoria R
+                </a>
+                <a href="#dmitry" class="block p-3 bg-slate-800/50 hover:bg-slate-700/50 rounded-lg transition border border-slate-700 hover:border-amber-500/50">
+                    <span class="text-amber-400 font-bold mr-2">12.</span> Dmitry (Димон)
+                </a>
+                <a href="#roman" class="block p-3 bg-slate-800/50 hover:bg-slate-700/50 rounded-lg transition border border-slate-700 hover:border-sky-500/50">
+                    <span class="text-sky-400 font-bold mr-2">13.</span> Роман Сергеевич
+                </a>
+                <a href="#milka" class="block p-3 bg-slate-800/50 hover:bg-slate-700/50 rounded-lg transition border border-slate-700 hover:border-fuchsia-500/50">
+                    <span class="text-fuchsia-400 font-bold mr-2">14.</span> MILKA (Полина)
+                </a>
+                <a href="#romashka" class="block p-3 bg-slate-800/50 hover:bg-slate-700/50 rounded-lg transition border border-slate-700 hover:border-lime-500/50">
+                    <span class="text-lime-400 font-bold mr-2">15.</span> Severnaya Romashka
+                </a>
+                <a href="#test" class="block p-3 bg-pink-500/20 hover:bg-pink-500/40 rounded-lg transition border border-pink-500/50 text-center md:col-span-2 font-bold text-pink-300">
+                    🎯 ПРОЙТИ ТЕСТ: Кто ты из Треугольника?
+                </a>
+            </div>
+        </section>
+
         <!-- Участник 1 -->
-        <article class="article-card rounded-3xl overflow-hidden">
+        <article id="murrkovka" class="article-card rounded-3xl overflow-hidden scroll-mt-6">
             <img src="https://i.imgur.com/I4YrBjv.jpeg" alt="murrkovka" class="w-full h-80 object-cover object-top" onerror="this.src='https://placehold.co/600x400/1e293b/ec4899?text=Фото+не+найдено'">
             <div class="p-6 md:p-8">
                 <h2 class="text-3xl font-bold mb-2 accent-gradient">1. ОВОЩНОЙ БУНТ И АСТРОЛОГИЧЕСКИЙ ТЕРРОР</h2>
@@ -79,7 +134,7 @@
         </article>
 
         <!-- Участник 2 -->
-        <article class="article-card rounded-3xl overflow-hidden">
+        <article id="burntsuga" class="article-card rounded-3xl overflow-hidden scroll-mt-6">
             <img src="https://i.imgur.com/7scBvCh.jpeg" alt="BurntSugar" class="w-full h-80 object-cover object-top" onerror="this.src='https://placehold.co/600x400/1e293b/ec4899?text=Фото+не+найдено'">
             <div class="p-6 md:p-8">
                 <h2 class="text-3xl font-bold mb-2 accent-gradient">2. СНЕЖНАЯ КОРОЛЕВА, КОМПОТНЫЕ ИЗВРАЩЕНИЯ И БАНХАММЕР</h2>
@@ -103,7 +158,7 @@
         </article>
 
         <!-- Участник 3 -->
-        <article class="article-card rounded-3xl overflow-hidden">
+        <article id="anya" class="article-card rounded-3xl overflow-hidden scroll-mt-6">
             <img src="https://i.imgur.com/SvVN309.jpeg" alt="Аня" class="w-full h-80 object-cover object-top" onerror="this.src='https://placehold.co/600x400/1e293b/ec4899?text=Фото+не+найдено'">
             <div class="p-6 md:p-8">
                 <h2 class="text-3xl font-bold mb-2 accent-gradient">3. БЕЛЫЕ ТРУСЫ, НИЩИЕ РОМАНТИКИ И СЕКАТОР ДЛЯ БЫВШИХ</h2>
@@ -125,7 +180,7 @@
         </article>
 
         <!-- Участник 4 -->
-        <article class="article-card rounded-3xl overflow-hidden">
+        <article id="medusai" class="article-card rounded-3xl overflow-hidden scroll-mt-6">
             <img src="https://i.imgur.com/9wZueVD.jpeg" alt="medusai" class="w-full h-80 object-cover object-top" onerror="this.src='https://placehold.co/600x400/1e293b/ec4899?text=Фото+не+найдено'">
             <div class="p-6 md:p-8">
                 <h2 class="text-3xl font-bold mb-2 accent-gradient">4. УРАЛЬСКИЙ ФИЛОСОФ, АЛЛЕРГИЯ НА БЕРЕЗУ И УНИТАЗ НА КОЛЕСАХ</h2>
@@ -146,7 +201,7 @@
         </article>
 
         <!-- Участник 5 -->
-        <article class="article-card rounded-3xl overflow-hidden">
+        <article id="pablo" class="article-card rounded-3xl overflow-hidden scroll-mt-6">
             <img src="https://i.imgur.com/dyTI3Cg.jpeg" alt="Pablo Escobar" class="w-full h-80 object-cover object-top" onerror="this.src='https://placehold.co/600x400/1e293b/ec4899?text=Фото+не+найдено'">
             <div class="p-6 md:p-8">
                 <h2 class="text-3xl font-bold mb-2 accent-gradient">5. НИЩИЙ РОМАНТИК, СТОЯКИ И 33% ГЕЙСТВА</h2>
@@ -167,7 +222,7 @@
         </article>
 
         <!-- Участник 6 -->
-        <article class="article-card rounded-3xl overflow-hidden">
+        <article id="masha" class="article-card rounded-3xl overflow-hidden scroll-mt-6">
             <img src="https://i.imgur.com/yUyjsmc.jpeg" alt="Little_demon03" class="w-full h-80 object-cover object-top" onerror="this.src='https://placehold.co/600x400/1e293b/ec4899?text=Фото+не+найдено'">
             <div class="p-6 md:p-8">
                 <h2 class="text-3xl font-bold mb-2 accent-gradient">6. УЛАН-УДЭНСКАЯ ТОСКА, РАДИАТОРНЫЕ ИГРЫ И КОТ-АБЬЮЗЕР</h2>
@@ -189,7 +244,7 @@
         </article>
 
         <!-- Участник 7 -->
-        <article class="article-card rounded-3xl overflow-hidden">
+        <article id="abgott" class="article-card rounded-3xl overflow-hidden scroll-mt-6">
             <img src="https://i.imgur.com/ZyGW4wK.jpeg" alt="Abgott" class="w-full h-80 object-cover object-top" onerror="this.src='https://placehold.co/600x400/1e293b/ec4899?text=Фото+не+найдено'">
             <div class="p-6 md:p-8">
                 <h2 class="text-3xl font-bold mb-2 accent-gradient">7. ЗАВОДСКИЕ СТРАДАНИЯ, ХЕНТАЙ И ОТОБРАННАЯ ПЫШКА</h2>
@@ -210,7 +265,7 @@
         </article>
 
         <!-- Участник 8 -->
-        <article class="article-card rounded-3xl overflow-hidden">
+        <article id="galochka" class="article-card rounded-3xl overflow-hidden scroll-mt-6">
             <img src="https://i.imgur.com/2XnGwUR.jpeg" alt="Галочка" class="w-full h-80 object-cover object-top" onerror="this.src='https://placehold.co/600x400/1e293b/ec4899?text=Фото+не+найдено'">
             <div class="p-6 md:p-8">
                 <h2 class="text-3xl font-bold mb-2 accent-gradient">8. ФУТ-ФЕТИШИСТЫ, УТРЕННЯЯ НЕНАВИСТЬ И КОВЁР ДЛЯ МУЖА</h2>
@@ -231,7 +286,7 @@
         </article>
 
         <!-- Участник 9 -->
-        <article class="article-card rounded-3xl overflow-hidden">
+        <article id="plushik" class="article-card rounded-3xl overflow-hidden scroll-mt-6">
             <img src="https://i.imgur.com/XszGG2Z.jpeg" alt="Плюшик" class="w-full h-80 object-cover object-top" onerror="this.src='https://placehold.co/600x400/1e293b/ec4899?text=Фото+не+найдено'">
             <div class="p-6 md:p-8">
                 <h2 class="text-3xl font-bold mb-2 accent-gradient">9. СИБИРСКАЯ БЕССОННИЦА, ВЕДРО ПЛОМБИРА И ОХОТА НА ТИТИ</h2>
@@ -249,7 +304,7 @@
         </article>
 
         <!-- Участник 10 -->
-        <article class="article-card rounded-3xl overflow-hidden">
+        <article id="master" class="article-card rounded-3xl overflow-hidden scroll-mt-6">
             <img src="https://i.imgur.com/uKdMicW.jpeg" alt="m.a.s.t.e.r." class="w-full h-80 object-cover object-top" onerror="this.src='https://placehold.co/600x400/1e293b/ec4899?text=Фото+не+найдено'">
             <div class="p-6 md:p-8">
                 <h2 class="text-3xl font-bold mb-2 accent-gradient">10. ПИТЕРСКИЙ КОМПОТ, ПУПКИ И ВИРТУАЛЬНЫЙ ПАПИК</h2>
@@ -270,7 +325,7 @@
         </article>
 
         <!-- Участник 11 -->
-        <article class="article-card rounded-3xl overflow-hidden">
+        <article id="viktoria" class="article-card rounded-3xl overflow-hidden scroll-mt-6">
             <img src="https://i.imgur.com/tkTbq7S.jpeg" alt="Viktoria R" class="w-full h-80 object-cover object-top" onerror="this.src='https://placehold.co/600x400/1e293b/ec4899?text=Фото+не+найдено'">
             <div class="p-6 md:p-8">
                 <h2 class="text-3xl font-bold mb-2 accent-gradient">11. БОКСЕРСКИЕ ПЕРЧАТКИ, НАТУРАЛЬНЫЕ ФОРМЫ И ПЛЮШЕВАЯ СВАДЬБА</h2>
@@ -291,7 +346,7 @@
         </article>
 
         <!-- Участник 12 -->
-        <article class="article-card rounded-3xl overflow-hidden">
+        <article id="dmitry" class="article-card rounded-3xl overflow-hidden scroll-mt-6">
             <img src="https://i.imgur.com/a0rAryK.jpeg" alt="Dmitry" class="w-full h-80 object-cover object-top" onerror="this.src='https://placehold.co/600x400/1e293b/ec4899?text=Фото+не+найдено'">
             <div class="p-6 md:p-8">
                 <h2 class="text-3xl font-bold mb-2 accent-gradient">12. ГЛУХОЙ ДИСПЕТЧЕР, РАЗВОД И РОЖДЕНИЕ ТОЛЯСИКА</h2>
@@ -312,7 +367,7 @@
         </article>
 
         <!-- Участник 13 -->
-        <article class="article-card rounded-3xl overflow-hidden">
+        <article id="roman" class="article-card rounded-3xl overflow-hidden scroll-mt-6">
             <img src="https://i.imgur.com/UO0phbM.jpeg" alt="Роман Сергеевич" class="w-full h-80 object-cover object-top" onerror="this.src='https://placehold.co/600x400/1e293b/ec4899?text=Фото+не+найдено'">
             <div class="p-6 md:p-8">
                 <h2 class="text-3xl font-bold mb-2 accent-gradient">13. ТИРАНИЯ, ТЕФТЕЛЬКА В БОРЩЕ И БАНХАММЕР</h2>
@@ -333,7 +388,7 @@
         </article>
 
         <!-- Участник 14 -->
-        <article class="article-card rounded-3xl overflow-hidden">
+        <article id="milka" class="article-card rounded-3xl overflow-hidden scroll-mt-6">
             <img src="https://i.imgur.com/LHVlX7Z.jpeg" alt="MILKA" class="w-full h-80 object-cover object-top" onerror="this.src='https://placehold.co/600x400/1e293b/ec4899?text=Фото+не+найдено'">
             <div class="p-6 md:p-8">
                 <h2 class="text-3xl font-bold mb-2 accent-gradient">14. СИБИРСКАЯ ССЫЛКА, РЭП-БАТТЛЫ И БИТВА ЗА ЧЕСТЬ</h2>
@@ -354,7 +409,7 @@
         </article>
 
         <!-- Участник 15 -->
-        <article class="article-card rounded-3xl overflow-hidden">
+        <article id="romashka" class="article-card rounded-3xl overflow-hidden scroll-mt-6">
             <img src="https://i.imgur.com/UfcoEmP.jpeg" alt="Severnaya Romashka" class="w-full h-80 object-cover object-top" onerror="this.src='https://placehold.co/600x400/1e293b/ec4899?text=Фото+не+найдено'">
             <div class="p-6 md:p-8">
                 <h2 class="text-3xl font-bold mb-2 accent-gradient">15. СЕВЕРНАЯ ВАХТОВИЧКА, ПИНОСОЛ И ВИРТУАЛЬНАЯ ИПОТЕКА</h2>
@@ -375,7 +430,7 @@
         </article>
 
         <!-- Интерактивный блок: Тест -->
-        <div class="mt-16 article-card p-8 rounded-3xl text-center border-t-4 border-pink-500 relative overflow-hidden">
+        <div id="test" class="mt-16 article-card p-8 rounded-3xl text-center border-t-4 border-pink-500 relative overflow-hidden scroll-mt-6">
             <div class="absolute -top-10 -right-10 w-32 h-32 bg-pink-500 rounded-full mix-blend-multiply filter blur-2xl opacity-20 animate-pulse"></div>
             <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-blue-500 rounded-full mix-blend-multiply filter blur-2xl opacity-20 animate-pulse"></div>
             
@@ -447,7 +502,6 @@
         ];
 
         document.getElementById('btn-result').addEventListener('click', function() {
-            // Проверка ответов
             const q1 = document.querySelector('input[name="q1"]:checked');
             const q2 = document.querySelector('input[name="q2"]:checked');
             
@@ -464,13 +518,10 @@
             loading.classList.remove('hidden');
             result.classList.add('hidden');
 
-            // Имитация загрузки
             setTimeout(() => {
                 loading.classList.add('hidden');
                 result.classList.remove('hidden');
 
-                // Случайный результат для фана (хотя можно было бы привязать к ответам, 
-                // но в Треугольнике всё решает рандом и боты!)
                 const randomChar = characters[Math.floor(Math.random() * characters.length)];
                 
                 document.getElementById('char-name').innerText = randomChar.name;
